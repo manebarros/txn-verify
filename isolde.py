@@ -2,9 +2,12 @@ import itertools
 
 from z3 import *
 
+from templates import Template, deposit1, withdrawal1, withdrawal2
+
 Scope = (4, 2, 2)
 Trans = list(range(0, Scope[0]))
-Objs = "abcdefghijklmnopqrstuvwxyz"[: Scope[1]]
+# Objs = "abcdefghijklmnopqrstuvwxyz"[: Scope[1]]
+Objs = ["acc", "amount"]
 
 
 class MaybeInt:
@@ -32,6 +35,21 @@ def NoEmptyTransactions(writes, reads):
             for t in Trans
         ]
     )
+
+
+def TemplateSemantics(writes, reads, template_vars, templates):
+    axioms = []
+
+    for t in Trans:
+        axioms.append(
+            AtMost(*[template_vars[(t, i)] for i, _ in enumerate(templates)], 1)
+        )
+        axioms.append(Or([template_vars[(t, i)] for i, _ in enumerate(templates)]))
+        for i, template in enumerate(templates):
+            axioms.append(
+                Implies(template_vars[(t, i)], template.formula(t, Objs, reads, writes))
+            )
+    return And(axioms)
 
 
 def ExternalConsistency(writes, reads, vis):
@@ -119,6 +137,33 @@ def synthesize(spec):
     print_execution(history, writes, reads, vis)
 
 
+def synthesize(spec, templates):
+    template_vars = {}
+    for t in Trans:
+        for i, _ in enumerate(templates):
+            template_vars[(t, i)] = Bool(f"t{t} uses template {i}")
+    writes = {}
+    for t, o in itertools.product(Trans, Objs):
+        writes[(t, o)] = MaybeInt(f"writes_t{t}_{o}")
+    reads = {}
+    for t, o in itertools.product(Trans, Objs):
+        reads[(t, o)] = MaybeInt(f"reads_t{t}_{o}")
+    vis = {}
+    for ti in Trans:
+        for tj in Trans[ti + 1 :]:
+            vis[(ti, tj)] = Bool(f"vis_t{ti}_t{tj}")
+    s = Solver()
+    s.add(TemplateSemantics(writes, reads, template_vars, templates))
+    s.add(NoEmptyTransactions(writes, reads))
+    s.add(ExternalConsistency(writes, reads, vis))
+    s.add(Ser(writes, reads, vis))
+    if s.check() == unsat:
+        print("Not possible to synthesize history")
+        exit()
+    history = s.model()
+    print_execution(history, writes, reads, vis)
+
+
 def Trivial(writes, reads, vis):
     return BoolVal(True)
 
@@ -174,4 +219,4 @@ def SI(writes, reads, ar, vis):
     return And(Prefix(writes, reads, ar, vis), NoConflict(writes, reads, ar, vis))
 
 
-synthesize(Trivial)
+synthesize(Trivial, [withdrawal1, withdrawal2, deposit1])
