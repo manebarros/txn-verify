@@ -6,19 +6,29 @@ Scope = (4, 2, 2)
 Trans = list(range(0, Scope[0]))
 Objs = "abcdefghijklmnopqrstuvwxyz"[: Scope[1]]
 
-MaybeInt = Datatype("MaybeInt")
-MaybeInt.declare("Nothing")
-MaybeInt.declare("Just", ("value", IntSort()))
-MaybeInt = MaybeInt.create()
 
-Nothing = MaybeInt.Nothing
-Just = MaybeInt.Just
+class MaybeInt:
+    def __init__(self, id) -> None:
+        self.is_present = Bool(f"{id}_is_present")
+        self.val = Int(f"{id}_value")
+
+    def present(self):
+        return self.is_present
+
+    def empty(self):
+        return Not(self.is_present)
+
+    def value(self):
+        return self.val
+
+    def equals(self, expression):
+        return self.val == expression
 
 
 def NoEmptyTransactions(writes, reads):
     return And(
         [
-            Or([Or([writes[t, o] != Nothing, reads[t, o] != Nothing]) for o in Objs])
+            Or([Or([writes[t, o].present(), reads[t, o].present()]) for o in Objs])
             for t in Trans
         ]
     )
@@ -29,13 +39,13 @@ def ExternalConsistency(writes, reads, vis):
     for t, o in itertools.product(Trans, Objs):
         axioms.append(
             Implies(
-                reads[(t, o)] != Nothing,
+                reads[(t, o)].present(),
                 Or(
                     And(
-                        reads[(t, o)] == Just(0),
+                        reads[(t, o)].equals(0),
                         And(
                             [
-                                Implies(vis[(u, t)], writes[(u, o)] == Nothing)
+                                Implies(vis[(u, t)], writes[(u, o)].empty())
                                 for u in Trans[0:t]
                             ]
                         ),
@@ -44,10 +54,11 @@ def ExternalConsistency(writes, reads, vis):
                         [
                             And(
                                 vis[(u, t)],
-                                reads[(t, o)] == writes[(u, o)],
+                                writes[(u, o)].present(),
+                                reads[(t, o)].value() == writes[(u, o)].value(),
                                 And(
                                     [
-                                        Or(Not(vis[(w, t)]), writes[(w, o)] == Nothing)
+                                        Or(Not(vis[(w, t)]), writes[(w, o)].empty())
                                         for w in Trans[u + 1 : t]
                                     ]
                                 ),
@@ -66,13 +77,13 @@ def print_history(candidate, writes, reads):
     for t in Trans:
         print(f"t{t} : ", end="")
         for o in Objs:
-            maybe_val = candidate[reads[(t, o)]]
-            if maybe_val != None and maybe_val.decl().name() != "Nothing":
-                print(f"r({o}, {maybe_val.arg(0)})", end=" ")
+            maybe_val = reads[(t, o)]
+            if candidate[maybe_val.is_present]:
+                print(f"r({o}, {candidate[maybe_val.val]})", end=" ")
         for o in Objs:
-            maybe_val = candidate[writes[(t, o)]]
-            if maybe_val != None and maybe_val.decl().name() != "Nothing":
-                print(f"w({o}, {maybe_val.arg(0)})", end=" ")
+            maybe_val = writes[(t, o)]
+            if candidate[maybe_val.is_present]:
+                print(f"w({o}, {candidate[maybe_val.val]})", end=" ")
         print()
 
 
@@ -89,10 +100,10 @@ def print_execution(model, writes, reads, vis):
 def synthesize(spec):
     writes = {}
     for t, o in itertools.product(Trans, Objs):
-        writes[(t, o)] = Const(f"writes_t{t}_{o}", MaybeInt)
+        writes[(t, o)] = MaybeInt(f"writes_t{t}_{o}")
     reads = {}
     for t, o in itertools.product(Trans, Objs):
-        reads[(t, o)] = Const(f"reads_t{t}_{o}", MaybeInt)
+        reads[(t, o)] = MaybeInt(f"reads_t{t}_{o}")
     vis = {}
     for ti in Trans:
         for tj in Trans[ti + 1 :]:
