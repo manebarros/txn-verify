@@ -38,6 +38,7 @@ def NoEmptyTransactions(writes, reads):
 
 
 def TemplateSemantics(writes, reads, template_vars, templates):
+    input_vars = {}
     axioms = []
 
     for t in Trans:
@@ -46,10 +47,10 @@ def TemplateSemantics(writes, reads, template_vars, templates):
         )
         axioms.append(Or([template_vars[(t, i)] for i, _ in enumerate(templates)]))
         for i, template in enumerate(templates):
-            axioms.append(
-                Implies(template_vars[(t, i)], template.formula(t, Objs, reads, writes))
-            )
-    return And(axioms)
+            formula, vars = template.formula(t, Objs, reads, writes)
+            input_vars[(t, i)] = vars
+            axioms.append(Implies(template_vars[(t, i)], formula))
+    return And(axioms), input_vars
 
 
 def ExternalConsistency(writes, reads, vis):
@@ -91,9 +92,18 @@ def ExternalConsistency(writes, reads, vis):
     return And(axioms)
 
 
-def print_history(candidate, writes, reads):
+def print_history(candidate, writes, reads, templates, template_vars, inputs):
     for t in Trans:
-        print(f"t{t} : ", end="")
+        i, template = [
+            (i, template)
+            for i, template in enumerate(templates)
+            if candidate[template_vars[(t, i)]]
+        ][0]
+        arguments = [candidate[inputs[(t, i)][input]] for input in template.inputs]
+        print(
+            f"t{t} ({template.name[0]}({', '.join([str(arg) for arg in arguments])})):\n\t",
+            end="",
+        )
         for o in Objs:
             maybe_val = reads[(t, o)]
             if candidate[maybe_val.is_present]:
@@ -105,36 +115,14 @@ def print_history(candidate, writes, reads):
         print()
 
 
-def print_execution(model, writes, reads, vis):
-    print_history(model, writes, reads)
+def print_execution(model, writes, reads, vis, templates, template_vars, input_vars):
+    print_history(model, writes, reads, templates, template_vars, input_vars)
     print("\nVis:")
     for ti in Trans:
         for tj in Trans[ti + 1 :]:
             var = vis[(ti, tj)]
             if model[var] != None and is_true(model[var]):
                 print(f"t{ti} -> t{tj}")
-
-
-def synthesize(spec):
-    writes = {}
-    for t, o in itertools.product(Trans, Objs):
-        writes[(t, o)] = MaybeInt(f"writes_t{t}_{o}")
-    reads = {}
-    for t, o in itertools.product(Trans, Objs):
-        reads[(t, o)] = MaybeInt(f"reads_t{t}_{o}")
-    vis = {}
-    for ti in Trans:
-        for tj in Trans[ti + 1 :]:
-            vis[(ti, tj)] = Bool(f"vis_t{ti}_t{tj}")
-    s = Solver()
-    s.add(NoEmptyTransactions(writes, reads))
-    s.add(ExternalConsistency(writes, reads, vis))
-    s.add(Ser(writes, reads, vis))
-    if s.check() == unsat:
-        print("Not possible to synthesize history")
-        exit()
-    history = s.model()
-    print_execution(history, writes, reads, vis)
 
 
 def synthesize(spec, templates):
@@ -153,7 +141,8 @@ def synthesize(spec, templates):
         for tj in Trans[ti + 1 :]:
             vis[(ti, tj)] = Bool(f"vis_t{ti}_t{tj}")
     s = Solver()
-    s.add(TemplateSemantics(writes, reads, template_vars, templates))
+    constraint, input_vars = TemplateSemantics(writes, reads, template_vars, templates)
+    s.add(constraint)
     s.add(NoEmptyTransactions(writes, reads))
     s.add(ExternalConsistency(writes, reads, vis))
     s.add(Ser(writes, reads, vis))
@@ -161,7 +150,7 @@ def synthesize(spec, templates):
         print("Not possible to synthesize history")
         exit()
     history = s.model()
-    print_execution(history, writes, reads, vis)
+    print_execution(history, writes, reads, vis, templates, template_vars, input_vars)
 
 
 def Trivial(writes, reads, vis):
