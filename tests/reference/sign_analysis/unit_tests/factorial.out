@@ -1,0 +1,18 @@
+Running Sign Analysis:
+# ALGORITHM RAN IN: 29 steps
+
+Sign analysis state (mapping of variables) before each line: 
+1: [ a0 = Top; a1 = Top; a3 = Top; y = Top; z = Top; ]
+2: [ a0 = Top; a1 = Top; a3 = Top; y = Pos; z = Top; ]
+3: [ a0 = Top; a1 = Top; a3 = Top; y = Top; z = Top; ]
+4: [ a0 = Pos; a1 = Top; a3 = Top; y = Top; z = Top; ]
+5: [ a0 = Pos; a1 = Top; a3 = Top; y = Top; z = Top; ]
+6: [ a0 = Pos; a1 = Top; a3 = Top; y = Top; z = Top; ]
+7: [ a0 = Pos; a1 = Neg; a3 = Top; y = Top; z = Top; ]
+8: [ a0 = Pos; a1 = Neg; a3 = Top; y = Top; z = Top; ]
+9: [ a0 = Pos; a1 = Neg; a3 = Pos; y = Top; z = Top; ]
+10: [ a0 = Pos; a1 = Neg; a3 = Pos; y = Top; z = Top; ]
+11: [ a0 = Pos; a1 = Top; a3 = Top; y = Top; z = Top; ]
+12: [ a0 = Pos; a1 = Top; a3 = Top; y = Top; z = Top; ]
+
+✅ No issues detected.

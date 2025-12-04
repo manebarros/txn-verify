@@ -1,0 +1,20 @@
+Running Interprocedural Sign Analysis:
+# INTERPROCEDURAL ANALYSIS STATISTICS:
+# Tabulation iterations: 2
+# Function analyses: 4
+# Unique contexts analyzed: 3
+# Average analyses per context: 1.3
+
+# INTERPROCEDURAL SIGN ANALYSIS RESULTS:
+Function main in context Context(main, [∅]):
+  Input:  dummy=Top, output=Top, x=Top
+  Output: $result=Bot, dummy=Pos, output=Top, x=Top
+
+Function get_unknown in context Context(get_unknown, [3]):
+  Input:  ignored=Pos, neg=Top, output=Top, pos=Top, zero=Top
+  Output: $result=Top, ignored=Top, neg=Neg, output=Top, pos=Pos, zero=Z
+
+Function risky_divide in context Context(risky_divide, [4]):
+  Input:  denom=Top, fortytwo=Top, output=Top
+  Output: $result=Top, denom=Top, fortytwo=Pos, output=Top
+

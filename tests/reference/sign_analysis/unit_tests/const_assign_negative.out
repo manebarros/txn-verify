@@ -1,0 +1,9 @@
+Running Sign Analysis:
+# ALGORITHM RAN IN: 2 steps
+
+Sign analysis state (mapping of variables) before each line: 
+1: [ x = Top; ]
+2: [ x = Neg; ]
+3: [ x = Neg; ]
+
+✅ No issues detected.

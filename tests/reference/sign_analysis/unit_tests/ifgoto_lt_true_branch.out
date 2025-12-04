@@ -1,0 +1,12 @@
+Running Sign Analysis:
+# ALGORITHM RAN IN: 5 steps
+
+Sign analysis state (mapping of variables) before each line: 
+1: [ x = Top; y = Top; ]
+2: [ x = Neg; y = Top; ]
+3: [ x = Neg; y = Top; ]
+4: [ x = Neg; y = Top; ]
+5: [ x = Neg; y = Top; ]
+
+🚷 UNREACHABLE BRANCHES:
+  Line 2: False branch never taken - 'x' is negative, so 'x < 0' is always true

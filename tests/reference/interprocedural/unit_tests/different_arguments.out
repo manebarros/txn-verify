@@ -1,0 +1,24 @@
+Running Interprocedural Sign Analysis:
+# INTERPROCEDURAL ANALYSIS STATISTICS:
+# Tabulation iterations: 2
+# Function analyses: 5
+# Unique contexts analyzed: 4
+# Average analyses per context: 1.2
+
+# INTERPROCEDURAL SIGN ANALYSIS RESULTS:
+Function main in context Context(main, [∅]):
+  Input:  neg_val=Top, output1=Top, output2=Top, output3=Top, pos_val=Top, three=Top, zero_val=Top
+  Output: $result=Bot, neg_val=Neg, output1=Top, output2=Top, output3=Top, pos_val=Pos, three=Pos, zero_val=Z
+
+Function process in context Context(process, [7]):
+  Input:  one=Top, output=Top, x=Pos, zero=Top
+  Output: $result=Top, one=Pos, output=Top, x=Top, zero=Z
+
+Function process in context Context(process, [8]):
+  Input:  one=Top, output=Top, x=Z, zero=Top
+  Output: $result=Top, one=Pos, output=Top, x=Top, zero=Z
+
+Function process in context Context(process, [9]):
+  Input:  one=Top, output=Top, x=Neg, zero=Top
+  Output: $result=Top, one=Pos, output=Top, x=Top, zero=Z
+

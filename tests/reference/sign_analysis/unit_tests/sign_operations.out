@@ -1,0 +1,29 @@
+Running Sign Analysis:
+# ALGORITHM RAN IN: 21 steps
+
+Sign analysis state (mapping of variables) before each line: 
+1: [ diff1 = Top; diff2 = Top; diff3 = Top; div_mixed = Top; div_safe = Top; div_zero = Top; neg1 = Top; neg2 = Top; pos1 = Top; pos2 = Top; prod_mixed = Top; prod_neg = Top; prod_pos = Top; sum_mixed = Top; sum_neg = Top; sum_pos = Top; zero = Top; ]
+2: [ diff1 = Top; diff2 = Top; diff3 = Top; div_mixed = Top; div_safe = Top; div_zero = Top; neg1 = Top; neg2 = Top; pos1 = Pos; pos2 = Top; prod_mixed = Top; prod_neg = Top; prod_pos = Top; sum_mixed = Top; sum_neg = Top; sum_pos = Top; zero = Top; ]
+3: [ diff1 = Top; diff2 = Top; diff3 = Top; div_mixed = Top; div_safe = Top; div_zero = Top; neg1 = Top; neg2 = Top; pos1 = Pos; pos2 = Pos; prod_mixed = Top; prod_neg = Top; prod_pos = Top; sum_mixed = Top; sum_neg = Top; sum_pos = Top; zero = Top; ]
+4: [ diff1 = Top; diff2 = Top; diff3 = Top; div_mixed = Top; div_safe = Top; div_zero = Top; neg1 = Neg; neg2 = Top; pos1 = Pos; pos2 = Pos; prod_mixed = Top; prod_neg = Top; prod_pos = Top; sum_mixed = Top; sum_neg = Top; sum_pos = Top; zero = Top; ]
+5: [ diff1 = Top; diff2 = Top; diff3 = Top; div_mixed = Top; div_safe = Top; div_zero = Top; neg1 = Neg; neg2 = Neg; pos1 = Pos; pos2 = Pos; prod_mixed = Top; prod_neg = Top; prod_pos = Top; sum_mixed = Top; sum_neg = Top; sum_pos = Top; zero = Top; ]
+6: [ diff1 = Top; diff2 = Top; diff3 = Top; div_mixed = Top; div_safe = Top; div_zero = Top; neg1 = Neg; neg2 = Neg; pos1 = Pos; pos2 = Pos; prod_mixed = Top; prod_neg = Top; prod_pos = Top; sum_mixed = Top; sum_neg = Top; sum_pos = Top; zero = Z; ]
+7: [ diff1 = Top; diff2 = Top; diff3 = Top; div_mixed = Top; div_safe = Top; div_zero = Top; neg1 = Neg; neg2 = Neg; pos1 = Pos; pos2 = Pos; prod_mixed = Top; prod_neg = Top; prod_pos = Top; sum_mixed = Top; sum_neg = Top; sum_pos = Pos; zero = Z; ]
+8: [ diff1 = Top; diff2 = Top; diff3 = Top; div_mixed = Top; div_safe = Top; div_zero = Top; neg1 = Neg; neg2 = Neg; pos1 = Pos; pos2 = Pos; prod_mixed = Top; prod_neg = Top; prod_pos = Top; sum_mixed = Top; sum_neg = Neg; sum_pos = Pos; zero = Z; ]
+9: [ diff1 = Top; diff2 = Top; diff3 = Top; div_mixed = Top; div_safe = Top; div_zero = Top; neg1 = Neg; neg2 = Neg; pos1 = Pos; pos2 = Pos; prod_mixed = Top; prod_neg = Top; prod_pos = Top; sum_mixed = Top; sum_neg = Neg; sum_pos = Pos; zero = Z; ]
+10: [ diff1 = Top; diff2 = Top; diff3 = Top; div_mixed = Top; div_safe = Top; div_zero = Top; neg1 = Neg; neg2 = Neg; pos1 = Pos; pos2 = Pos; prod_mixed = Top; prod_neg = Top; prod_pos = Top; sum_mixed = Top; sum_neg = Neg; sum_pos = Pos; zero = Z; ]
+11: [ diff1 = Top; diff2 = Top; diff3 = Top; div_mixed = Top; div_safe = Top; div_zero = Top; neg1 = Neg; neg2 = Neg; pos1 = Pos; pos2 = Pos; prod_mixed = Top; prod_neg = Top; prod_pos = Top; sum_mixed = Top; sum_neg = Neg; sum_pos = Pos; zero = Z; ]
+12: [ diff1 = Top; diff2 = Top; diff3 = Pos; div_mixed = Top; div_safe = Top; div_zero = Top; neg1 = Neg; neg2 = Neg; pos1 = Pos; pos2 = Pos; prod_mixed = Top; prod_neg = Top; prod_pos = Top; sum_mixed = Top; sum_neg = Neg; sum_pos = Pos; zero = Z; ]
+13: [ diff1 = Top; diff2 = Top; diff3 = Pos; div_mixed = Top; div_safe = Top; div_zero = Top; neg1 = Neg; neg2 = Neg; pos1 = Pos; pos2 = Pos; prod_mixed = Top; prod_neg = Top; prod_pos = Pos; sum_mixed = Top; sum_neg = Neg; sum_pos = Pos; zero = Z; ]
+14: [ diff1 = Top; diff2 = Top; diff3 = Pos; div_mixed = Top; div_safe = Top; div_zero = Top; neg1 = Neg; neg2 = Neg; pos1 = Pos; pos2 = Pos; prod_mixed = Top; prod_neg = Pos; prod_pos = Pos; sum_mixed = Top; sum_neg = Neg; sum_pos = Pos; zero = Z; ]
+15: [ diff1 = Top; diff2 = Top; diff3 = Pos; div_mixed = Top; div_safe = Top; div_zero = Top; neg1 = Neg; neg2 = Neg; pos1 = Pos; pos2 = Pos; prod_mixed = Neg; prod_neg = Pos; prod_pos = Pos; sum_mixed = Top; sum_neg = Neg; sum_pos = Pos; zero = Z; ]
+16: [ diff1 = Top; diff2 = Top; diff3 = Pos; div_mixed = Top; div_safe = Pos; div_zero = Top; neg1 = Neg; neg2 = Neg; pos1 = Pos; pos2 = Pos; prod_mixed = Neg; prod_neg = Pos; prod_pos = Pos; sum_mixed = Top; sum_neg = Neg; sum_pos = Pos; zero = Z; ]
+17: [ diff1 = Top; diff2 = Top; diff3 = Pos; div_mixed = Top; div_safe = Pos; div_zero = Top; neg1 = Neg; neg2 = Neg; pos1 = Pos; pos2 = Pos; prod_mixed = Neg; prod_neg = Pos; prod_pos = Pos; sum_mixed = Top; sum_neg = Neg; sum_pos = Pos; zero = Z; ]
+18: [ diff1 = Top; diff2 = Top; diff3 = Pos; div_mixed = Neg; div_safe = Pos; div_zero = Top; neg1 = Neg; neg2 = Neg; pos1 = Pos; pos2 = Pos; prod_mixed = Neg; prod_neg = Pos; prod_pos = Pos; sum_mixed = Top; sum_neg = Neg; sum_pos = Pos; zero = Z; ]
+19: [ diff1 = Top; diff2 = Top; diff3 = Pos; div_mixed = Neg; div_safe = Pos; div_zero = Top; neg1 = Neg; neg2 = Neg; pos1 = Pos; pos2 = Pos; prod_mixed = Neg; prod_neg = Pos; prod_pos = Pos; sum_mixed = Top; sum_neg = Neg; sum_pos = Pos; zero = Z; ]
+20: [ diff1 = Top; diff2 = Top; diff3 = Pos; div_mixed = Neg; div_safe = Pos; div_zero = Top; neg1 = Neg; neg2 = Neg; pos1 = Pos; pos2 = Pos; prod_mixed = Neg; prod_neg = Pos; prod_pos = Pos; sum_mixed = Top; sum_neg = Neg; sum_pos = Pos; zero = Z; ]
+21: [ diff1 = Top; diff2 = Top; diff3 = Pos; div_mixed = Neg; div_safe = Pos; div_zero = Top; neg1 = Neg; neg2 = Neg; pos1 = Pos; pos2 = Pos; prod_mixed = Neg; prod_neg = Pos; prod_pos = Pos; sum_mixed = Top; sum_neg = Neg; sum_pos = Pos; zero = Z; ]
+22: [ diff1 = Top; diff2 = Top; diff3 = Pos; div_mixed = Neg; div_safe = Pos; div_zero = Top; neg1 = Neg; neg2 = Neg; pos1 = Pos; pos2 = Pos; prod_mixed = Neg; prod_neg = Pos; prod_pos = Pos; sum_mixed = Top; sum_neg = Neg; sum_pos = Pos; zero = Z; ]
+
+🚫 ERRORS:
+  Line 16: Division by zero error - variable 'zero' is definitely zero

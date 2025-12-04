@@ -1,0 +1,11 @@
+Running Sign Analysis:
+# ALGORITHM RAN IN: 4 steps
+
+Sign analysis state (mapping of variables) before each line: 
+1: [ x = Top; y = Top; z = Top; ]
+2: [ x = Neg; y = Top; z = Top; ]
+3: [ x = Neg; y = Neg; z = Top; ]
+4: [ x = Neg; y = Neg; z = Neg; ]
+5: [ x = Neg; y = Neg; z = Neg; ]
+
+✅ No issues detected.

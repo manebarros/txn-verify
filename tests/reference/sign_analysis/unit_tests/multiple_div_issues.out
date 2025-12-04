@@ -1,0 +1,32 @@
+Running Sign Analysis:
+# ALGORITHM RAN IN: 18 steps
+
+Sign analysis state (mapping of variables) before each line: 
+1: [ a = Top; b = Top; c = Top; d = Top; e = Top; f = Top; g = Top; h = Top; i = Top; j = Top; k = Top; l = Top; m = Top; nonexistent = Top; ]
+2: [ a = Pos; b = Top; c = Top; d = Top; e = Top; f = Top; g = Top; h = Top; i = Top; j = Top; k = Top; l = Top; m = Top; nonexistent = Top; ]
+3: [ a = Pos; b = Z; c = Top; d = Top; e = Top; f = Top; g = Top; h = Top; i = Top; j = Top; k = Top; l = Top; m = Top; nonexistent = Top; ]
+4: [ a = Pos; b = Z; c = Neg; d = Top; e = Top; f = Top; g = Top; h = Top; i = Top; j = Top; k = Top; l = Top; m = Top; nonexistent = Top; ]
+5: [ a = Pos; b = Z; c = Neg; d = Pos; e = Top; f = Top; g = Top; h = Top; i = Top; j = Top; k = Top; l = Top; m = Top; nonexistent = Top; ]
+6: [ a = Pos; b = Z; c = Neg; d = Pos; e = Top; f = Top; g = Top; h = Top; i = Top; j = Top; k = Top; l = Top; m = Top; nonexistent = Top; ]
+7: [ a = Pos; b = Z; c = Neg; d = Pos; e = Top; f = Top; g = Top; h = Top; i = Top; j = Top; k = Top; l = Top; m = Top; nonexistent = Top; ]
+8: [ a = Pos; b = Z; c = Neg; d = Pos; e = Top; f = Top; g = Top; h = Top; i = Top; j = Top; k = Top; l = Top; m = Top; nonexistent = Top; ]
+9: [ a = Pos; b = Z; c = Neg; d = Pos; e = Top; f = Top; g = Top; h = Top; i = Top; j = Top; k = Top; l = Top; m = Top; nonexistent = Top; ]
+10: [ a = Pos; b = Z; c = Neg; d = Pos; e = Top; f = Top; g = Top; h = Top; i = Neg; j = Top; k = Top; l = Top; m = Top; nonexistent = Top; ]
+11: [ a = Pos; b = Z; c = Neg; d = Pos; e = Top; f = Top; g = Top; h = Top; i = Neg; j = Top; k = Top; l = Top; m = Top; nonexistent = Top; ]
+12: [ a = Pos; b = Z; c = Neg; d = Pos; e = Top; f = Top; g = Top; h = Top; i = Neg; j = Top; k = Top; l = Top; m = Top; nonexistent = Top; ]
+13: [ a = Pos; b = Z; c = Neg; d = Pos; e = Top; f = Top; g = Top; h = Top; i = Neg; j = Top; k = Top; l = Top; m = Top; nonexistent = Top; ]
+14: [ a = Pos; b = Z; c = Neg; d = Pos; e = Top; f = Top; g = Top; h = Top; i = Neg; j = Top; k = Top; l = Top; m = Top; nonexistent = Top; ]
+15: [ a = Pos; b = Z; c = Neg; d = Pos; e = Top; f = Top; g = Top; h = Top; i = Neg; j = Top; k = Top; l = Top; m = Top; nonexistent = Top; ]
+16: [ a = Pos; b = Z; c = Neg; d = Pos; e = Top; f = Top; g = Top; h = Top; i = Neg; j = Top; k = Top; l = Top; m = Top; nonexistent = Top; ]
+17: [ a = Pos; b = Z; c = Neg; d = Pos; e = Top; f = Top; g = Top; h = Top; i = Neg; j = Top; k = Top; l = Top; m = Top; nonexistent = Top; ]
+18: [ a = Pos; b = Z; c = Neg; d = Pos; e = Top; f = Top; g = Top; h = Top; i = Neg; j = Top; k = Top; l = Top; m = Top; nonexistent = Top; ]
+19: [ a = Pos; b = Z; c = Neg; d = Pos; e = Top; f = Top; g = Top; h = Top; i = Neg; j = Top; k = Top; l = Top; m = Top; nonexistent = Top; ]
+
+🚫 ERRORS:
+  Line 6: Division by zero error - variable 'b' is definitely zero
+  Line 10: Division by zero error - variable 'b' is definitely zero
+
+⚠️  WARNINGS:
+  Line 7: Potential division by zero - variable 'e' may be zero
+  Line 8: Potential division by zero - variable 'nonexistent' may be zero
+  Line 13: Potential division by zero - variable 'l' may be zero

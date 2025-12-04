@@ -1,0 +1,13 @@
+Running Sign Analysis:
+# ALGORITHM RAN IN: 5 steps
+
+Sign analysis state (mapping of variables) before each line: 
+1: [ w = Top; x = Top; y = Top; z = Top; ]
+2: [ w = Top; x = Pos; y = Top; z = Top; ]
+3: [ w = Top; x = Pos; y = Neg; z = Top; ]
+4: [ w = Top; x = Pos; y = Neg; z = Top; ]
+5: [ w = Top; x = Pos; y = Neg; z = Top; ]
+6: [ w = Top; x = Pos; y = Neg; z = Top; ]
+
+⚠️  WARNINGS:
+  Line 4: Potential division by zero - variable 'z' may be zero

@@ -1,0 +1,11 @@
+1: txn withdraw(amount):
+2: t := read 0
+3: n := t - amount
+4: if n < 0 goto 6
+5: write 0 n
+6: halt
+7: txn deposit(amount):
+8: t := read 0
+9: n := t + amount
+10: write 0 n
+11: halt

@@ -1,0 +1,24 @@
+Running Interprocedural Sign Analysis:
+# INTERPROCEDURAL ANALYSIS STATISTICS:
+# Tabulation iterations: 6
+# Function analyses: 9
+# Unique contexts analyzed: 4
+# Average analyses per context: 2.2
+
+# INTERPROCEDURAL SIGN ANALYSIS RESULTS:
+Function main in context Context(main, [∅]):
+  Input:  factorial_value=Top, x=Top
+  Output: $result=Bot, factorial_value=Top, x=Pos
+
+Function factorial in context Context(factorial, [3]):
+  Input:  answer=Top, n=Pos, one=Top, prev=Top, temp=Top
+  Output: $result=Top, answer=Top, n=Top, one=Pos, prev=Top, temp=Top
+
+Function factorial in context Context(factorial, [3, 11]):
+  Input:  answer=Top, n=Top, one=Top, prev=Top, temp=Top
+  Output: $result=Top, answer=Top, n=Top, one=Pos, prev=Top, temp=Top
+
+Function factorial in context Context(factorial, [11, 11]):
+  Input:  answer=Top, n=Top, one=Top, prev=Top, temp=Top
+  Output: $result=Top, answer=Top, n=Top, one=Pos, prev=Top, temp=Top
+

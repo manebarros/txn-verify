@@ -1,0 +1,56 @@
+Running Interprocedural Sign Analysis:
+# INTERPROCEDURAL ANALYSIS STATISTICS:
+# Tabulation iterations: 10
+# Function analyses: 22
+# Unique contexts analyzed: 12
+# Average analyses per context: 1.8
+
+# INTERPROCEDURAL SIGN ANALYSIS RESULTS:
+Function main in context Context(main, [∅]):
+  Input:  w=Top, x=Top, y=Top, z=Top
+  Output: $result=Bot, w=Top, x=Top, y=Pos, z=Neg
+
+Function neg in context Context(neg, [18]):
+  Input:  minus_one=Top, n=Pos, negated=Top
+  Output: $result=Neg, minus_one=Neg, n=Pos, negated=Neg
+
+Function neg in context Context(neg, [19]):
+  Input:  minus_one=Top, n=Neg, negated=Top
+  Output: $result=Pos, minus_one=Neg, n=Neg, negated=Pos
+
+Function more_neg in context Context(more_neg, [20]):
+  Input:  more_negative=Top, n=Pos, one=Top, temp=Top
+  Output: $result=Neg, more_negative=Neg, n=Pos, one=Pos, temp=Neg
+
+Function neg in context Context(neg, [20, 6]):
+  Input:  minus_one=Top, n=Pos, negated=Top
+  Output: $result=Neg, minus_one=Neg, n=Pos, negated=Neg
+
+Function more_neg in context Context(more_neg, [21]):
+  Input:  more_negative=Top, n=Neg, one=Top, temp=Top
+  Output: $result=Top, more_negative=Top, n=Neg, one=Pos, temp=Pos
+
+Function neg in context Context(neg, [21, 6]):
+  Input:  minus_one=Top, n=Neg, negated=Top
+  Output: $result=Pos, minus_one=Neg, n=Neg, negated=Pos
+
+Function even_more_neg in context Context(even_more_neg, [22]):
+  Input:  even_more_negative=Top, n=Pos, one=Top, temp=Top
+  Output: $result=Top, even_more_negative=Top, n=Pos, one=Pos, temp=Top
+
+Function more_neg in context Context(more_neg, [22, 11]):
+  Input:  more_negative=Top, n=Pos, one=Top, temp=Top
+  Output: $result=Top, more_negative=Top, n=Pos, one=Pos, temp=Top
+
+Function neg in context Context(neg, [11, 6]):
+  Input:  minus_one=Top, n=Top, negated=Top
+  Output: $result=Top, minus_one=Neg, n=Top, negated=Top
+
+Function even_more_neg in context Context(even_more_neg, [23]):
+  Input:  even_more_negative=Top, n=Neg, one=Top, temp=Top
+  Output: $result=Top, even_more_negative=Top, n=Neg, one=Pos, temp=Top
+
+Function more_neg in context Context(more_neg, [23, 11]):
+  Input:  more_negative=Top, n=Neg, one=Top, temp=Top
+  Output: $result=Top, more_negative=Top, n=Neg, one=Pos, temp=Top
+

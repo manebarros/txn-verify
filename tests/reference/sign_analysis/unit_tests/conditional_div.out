@@ -1,0 +1,17 @@
+Running Sign Analysis:
+# ALGORITHM RAN IN: 7 steps
+
+Sign analysis state (mapping of variables) before each line: 
+1: [ x = Top; y = Top; z = Top; ]
+2: [ x = Pos; y = Top; z = Top; ]
+3: [ x = Pos; y = Top; z = Pos; ]
+4: [ x = Pos; y = Top; z = Pos; ]
+5: [ x = Z; y = Top; z = Pos; ]
+6: [ x = Top; y = Top; z = Pos; ]
+7: [ x = Top; y = Top; z = Pos; ]
+
+🚫 ERRORS:
+  Line 5: Division by zero error - variable 'x' is definitely zero
+
+🚷 UNREACHABLE BRANCHES:
+  Line 3: True branch never taken - 'x' is positive, so 'x = 0' is always false

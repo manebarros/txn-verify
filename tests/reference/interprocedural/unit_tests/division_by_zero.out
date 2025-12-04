@@ -1,0 +1,16 @@
+Running Interprocedural Sign Analysis:
+# INTERPROCEDURAL ANALYSIS STATISTICS:
+# Tabulation iterations: 2
+# Function analyses: 3
+# Unique contexts analyzed: 2
+# Average analyses per context: 1.5
+
+# INTERPROCEDURAL SIGN ANALYSIS RESULTS:
+Function main in context Context(main, [∅]):
+  Input:  output=Top, x=Top
+  Output: $result=Bot, output=Top, x=Z
+
+Function divide_by_x in context Context(divide_by_x, [3]):
+  Input:  10=Top, denom=Z, output=Top
+  Output: $result=Top, 10=Top, denom=Z, output=Top
+

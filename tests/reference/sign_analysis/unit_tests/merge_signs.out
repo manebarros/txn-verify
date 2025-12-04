@@ -1,0 +1,24 @@
+Running Sign Analysis:
+# ALGORITHM RAN IN: 14 steps
+
+Sign analysis state (mapping of variables) before each line: 
+1: [ diff = Top; input = Top; prod = Top; quot = Top; sum = Top; x = Top; y = Top; ]
+2: [ diff = Top; input = Pos; prod = Top; quot = Top; sum = Top; x = Top; y = Top; ]
+3: [ diff = Top; input = Pos; prod = Top; quot = Top; sum = Top; x = Top; y = Top; ]
+4: [ diff = Top; input = Pos; prod = Top; quot = Top; sum = Top; x = Pos; y = Top; ]
+5: [ diff = Top; input = Pos; prod = Top; quot = Top; sum = Top; x = Pos; y = Pos; ]
+6: [ diff = Top; input = Neg; prod = Top; quot = Top; sum = Top; x = Top; y = Top; ]
+7: [ diff = Top; input = Neg; prod = Top; quot = Top; sum = Top; x = Neg; y = Top; ]
+8: [ diff = Top; input = Top; prod = Top; quot = Top; sum = Top; x = Top; y = Top; ]
+9: [ diff = Top; input = Top; prod = Top; quot = Top; sum = Top; x = Top; y = Top; ]
+10: [ diff = Top; input = Top; prod = Top; quot = Top; sum = Top; x = Top; y = Top; ]
+11: [ diff = Top; input = Top; prod = Top; quot = Top; sum = Top; x = Top; y = Top; ]
+12: [ diff = Top; input = Top; prod = Top; quot = Top; sum = Top; x = Top; y = Top; ]
+13: [ diff = Top; input = Top; prod = Top; quot = Top; sum = Top; x = Top; y = Top; ]
+14: [ diff = Top; input = Top; prod = Top; quot = Top; sum = Top; x = Top; y = Top; ]
+
+⚠️  WARNINGS:
+  Line 11: Potential division by zero - variable 'y' may be zero
+
+🚷 UNREACHABLE BRANCHES:
+  Line 2: True branch never taken - 'input' is positive, so 'input < 0' is always false
