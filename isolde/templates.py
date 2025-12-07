@@ -43,14 +43,13 @@ class Template:
         for key in keys:
             if key in self.reads:
                 axioms.append(reads[(txn_id, key)].present())
-                vars[self.reads[key]] = reads[(txn_id, key)].val
+                vars[key] = reads[(txn_id, key)].val
             else:
                 axioms.append(reads[(txn_id, key)].empty())
-        decoded_writes = self.writes(vars)
         for key in keys:
-            if key in decoded_writes:
+            if key in writes:
                 axioms.append(writes[(txn_id, key)].present())
-                axioms.append(writes[(txn_id, key)].equals(decoded_writes[key]))
+                axioms.append(writes[(txn_id, key)].equals(writes[key](vars)))
             else:
                 axioms.append(writes[(txn_id, key)].empty())
         for constraint in self.constraints(vars):
@@ -166,15 +165,21 @@ def build_all_templates(cfgs) -> List[Template]:
 name, id = "withdrawal", 1
 inputs = ["amount"]
 reads = [0]
-writes = lambda vars: {0: vars[0] - vars["amount"]}
-constraints = lambda vars: [vars[0] >= vars["amount"], vars["amount"] > 0]
+writes = {0: lambda vars: (vars[0] - vars["amount"])}
+constraints = [
+    lambda vars: (vars[0] >= vars["amount"]),
+    lambda vars: (vars["amount"] > 0),
+]
 withdrawal1 = Template((name, id), inputs, reads, writes, constraints)
 
 name, id = "withdrawal", 2
 inputs = ["amount"]
 reads = [0]
-writes = lambda _: {}
-constraints = lambda vars: [vars[0] < vars["amount"], vars["amount"] > 0]
+writes = {}
+constraints = [
+    lambda vars: (vars[0] < vars["amount"]),
+    lambda vars: (vars["amount"] > 0),
+]
 withdrawal2 = Template((name, id), inputs, reads, writes, constraints)
 
 name, id = "deposit", 1
@@ -185,3 +190,5 @@ constraints = [lambda vars: vars["amount"] > 0]
 deposit1 = Template((name, id), inputs, reads, writes, constraints)
 
 print(deposit1)
+print(withdrawal1)
+print(withdrawal2)
