@@ -2,3 +2,4 @@ lark>=1.1.0
 pytest>=7.0.0
 pytest-cov>=4.0.0
 typing-extensions>=4.0.0
+z3-solver>=4.8.0

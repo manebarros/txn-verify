@@ -1,6 +1,6 @@
 """Setup script for the program analysis homework."""
 
-from setuptools import setup, find_packages
+from setuptools import find_packages, setup
 
 setup(
     name="program-analysis-hw5",
@@ -12,6 +12,7 @@ setup(
         "pytest>=7.0.0",
         "pytest-cov>=4.0.0",
         "typing-extensions>=4.0.0",
+        "z3-solver>=4.8.0",
     ],
     python_requires=">=3.8",
     entry_points={
@@ -21,3 +22,4 @@ setup(
         ],
     },
 )
+

@@ -392,7 +392,3 @@ def build_program(parsed_items) -> Program:
         program[current_func] = current_listing
 
     return program
-
-
-program = parse_three_addr_file("tests/inputs/bank.w3a")
-print(string_of_program(program))
