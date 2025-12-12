@@ -30,6 +30,11 @@ class History:
     def objects(self):
         return {o for txn in self.transactions for o in txn.objects()}
 
+    def __str__(self) -> str:
+        return "\n".join(
+            [f"t{idx} : {t.__str__()}" for idx, t in enumerate(self.transactions)]
+        )
+
 
 causality_violation = History(
     [

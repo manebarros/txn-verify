@@ -2,8 +2,21 @@ import itertools
 from operator import itemgetter
 from typing import List, Tuple
 
-from data import causality_violation, example_histories
-from z3 import And, Bool, Distinct, Implies, Int, Not, Or, Solver, is_true, unsat
+from z3 import (
+    And,
+    Bool,
+    BoolVal,
+    Distinct,
+    Implies,
+    Int,
+    Not,
+    Or,
+    Solver,
+    is_true,
+    unsat,
+)
+
+from isolde.data import causality_violation, example_histories
 
 
 def check(history, *constraints):
@@ -31,6 +44,21 @@ class CheckVariables:
         for constraint in constraints:
             axioms.append(constraint(history, self))
         return And(*axioms)
+
+    def get_ar(self, model) -> List[int]:
+        return list(
+            sorted(
+                range(len(self.ar)),
+                key=lambda txn_id: model[self.ar[txn_id]].as_long(),
+            )
+        )
+
+    def get_vis(self, model, ar):
+        vis = {}
+        for idx, ti in enumerate(ar):
+            for tj in ar[idx + 1 :]:
+                vis[(ti, tj)] = BoolVal(is_true(model[self.vis[(ti, tj)]]))
+        return vis
 
 
 def base_constraints(check_vars):
@@ -139,17 +167,12 @@ def total_vis(h, check_vars):
     )
 
 
-def get_ar(check_vars, model) -> List[int]:
-    return list(
-        sorted(
-            range(len(check_vars.ar)),
-            key=lambda txn_id: model[check_vars.ar[txn_id]].as_long(),
-        )
-    )
+def serializability(h, check_vars):
+    return And(external_consistency(h, check_vars), total_vis(h, check_vars))
 
 
 def print_solution(history, check_vars, model):
-    ar = get_ar(check_vars, model)
+    ar = check_vars.get_ar(model)
     for txn_id in ar:
         print(f"T{txn_id} : {history.transactions[txn_id]}")
     print("\nVis:")

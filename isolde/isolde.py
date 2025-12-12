@@ -1,8 +1,7 @@
 import itertools
 
-from z3 import *
-
 from templates import Template, deposit1, withdrawal1, withdrawal2
+from z3 import *
 
 Scope = (4, 2, 2)
 Trans = list(range(0, Scope[0]))
@@ -209,3 +208,7 @@ def SI(writes, reads, ar, vis):
 
 
 synthesize(Trivial, [withdrawal1, withdrawal2, deposit1])
+
+
+def synthesize(scope, templates, pos, neg):
+    pass

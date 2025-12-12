@@ -37,24 +37,24 @@ class Template:
   Constraints: { [ rel_exp(vars) for rel_exp in self.constraints ] }
         """
 
-    def formula(self, txn_id, keys, reads, writes):
+    def formula(self, txn_id, keys, read_vars, write_vars, input_vars):
         axioms = []
-        vars = {input: Int(f"{input}_{txn_id}") for input in self.inputs}
+        vars = dict(input_vars)
         for key in keys:
             if key in self.reads:
-                axioms.append(reads[(txn_id, key)].present())
-                vars[key] = reads[(txn_id, key)].val
+                axioms.append(read_vars[(txn_id, key)].present())
+                vars[key] = read_vars[(txn_id, key)].val
             else:
-                axioms.append(reads[(txn_id, key)].empty())
+                axioms.append(read_vars[(txn_id, key)].empty())
         for key in keys:
-            if key in writes:
-                axioms.append(writes[(txn_id, key)].present())
-                axioms.append(writes[(txn_id, key)].equals(writes[key](vars)))
+            if key in self.writes:
+                axioms.append(write_vars[(txn_id, key)].present())
+                axioms.append(write_vars[(txn_id, key)].equals(self.writes[key](vars)))
             else:
-                axioms.append(writes[(txn_id, key)].empty())
-        for constraint in self.constraints(vars):
-            axioms.append(constraint)
-        return And(axioms), vars
+                axioms.append(write_vars[(txn_id, key)].empty())
+        for constraint in self.constraints:
+            axioms.append(constraint(vars))
+        return And(axioms)
 
 
 def process_node(
