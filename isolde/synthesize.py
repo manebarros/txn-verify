@@ -57,7 +57,7 @@ class SynthVars:
         # Vis
         vis = {}
         for ti in range(scope.transactions):
-            for tj in range(ti, scope.transactions + 1):
+            for tj in range(ti + 1, scope.transactions):
                 vis[(ti, tj)] = Bool(f"vis_t{ti}_t{tj}")
 
         # Template variables
@@ -235,9 +235,89 @@ def total_vis(scope: Scope, synth_vars: SynthVars, ar=None):
     return And(axioms)
 
 
-def synth_ser(scope, synth_vars, ar=None):
-    return And(
-        ExternalConsistency(scope, synth_vars, ar), total_vis(scope, synth_vars, ar)
+def trans_vis(scope: Scope, synth_vars: SynthVars, ar=None):
+    if ar == None:
+        ar = list(range(scope.transactions))
+
+    ar_idx = {}
+    for idx, txn in enumerate(ar):
+        ar_idx[txn] = idx
+
+    axioms = []
+    for ti in ar:
+        for tj in ar[ar_idx[ti] + 1 :]:
+            for tk in ar[ar_idx[tj] + 1 :]:
+                axioms.append(
+                    Implies(
+                        And(synth_vars.vis[(ti, tj)], synth_vars.vis[(tj, tk)]),
+                        synth_vars.vis[(ti, tk)],
+                    )
+                )
+    return And(axioms)
+
+
+def prefix(scope: Scope, synth_vars: SynthVars, ar=None):
+    if ar == None:
+        ar = list(range(scope.transactions))
+
+    ar_idx = {}
+    for idx, txn in enumerate(ar):
+        ar_idx[txn] = idx
+
+    axioms = []
+    for ti in ar:
+        for tj in ar[ar_idx[ti] + 1 :]:
+            for tk in ar[ar_idx[tj] + 1 :]:
+                axioms.append(
+                    Implies(
+                        synth_vars.vis[(tj, tk)],
+                        synth_vars.vis[(ti, tk)],
+                    )
+                )
+    return And(axioms)
+
+
+def no_conflict(scope: Scope, synth_vars: SynthVars, ar=None):
+    if ar == None:
+        ar = list(range(scope.transactions))
+
+    ar_idx = {}
+    for idx, txn in enumerate(ar):
+        ar_idx[txn] = idx
+
+    axioms = []
+    for ti in ar:
+        for tj in ar[ar_idx[ti] + 1 :]:
+            axioms.append(
+                Implies(
+                    Or(
+                        *[
+                            And(
+                                synth_vars.writes[(ti, x)].present(),
+                                synth_vars.writes[(tj, x)].present(),
+                            )
+                            for x in scope.objects
+                        ]
+                    ),
+                    synth_vars.vis[(ti, tj)],
+                )
+            )
+    return And(axioms)
+
+
+levels = {
+    "RA": [ExternalConsistency],
+    "CC": [ExternalConsistency, trans_vis],
+    "PSI": [ExternalConsistency, trans_vis, no_conflict],
+    "PC": [ExternalConsistency, prefix],
+    "SI": [ExternalConsistency, prefix, no_conflict],
+    "Ser": [ExternalConsistency, total_vis],
+}
+
+
+def get_level(name):
+    return lambda scope, synth_vars, ar=None: And(
+        *[axiom(scope, synth_vars, ar) for axiom in levels[name]]
     )
 
 
