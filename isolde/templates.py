@@ -162,33 +162,29 @@ def build_all_templates(cfgs) -> List[Template]:
     return templates
 
 
-name, id = "withdrawal", 1
-inputs = ["amount"]
-reads = [0]
-writes = {0: lambda vars: (vars[0] - vars["amount"])}
-constraints = [
-    lambda vars: (vars[0] >= vars["amount"]),
-    lambda vars: (vars["amount"] > 0),
-]
-withdrawal1 = Template((name, id), inputs, reads, writes, constraints)
-
-name, id = "withdrawal", 2
-inputs = ["amount"]
-reads = [0]
-writes = {}
-constraints = [
-    lambda vars: (vars[0] < vars["amount"]),
-    lambda vars: (vars["amount"] > 0),
-]
-withdrawal2 = Template((name, id), inputs, reads, writes, constraints)
-
-name, id = "deposit", 1
-inputs = ["amount"]
-reads = [0]
-writes = {0: lambda vars: vars[0] + vars["amount"]}
-constraints = [lambda vars: vars["amount"] > 0]
-deposit1 = Template((name, id), inputs, reads, writes, constraints)
-
-print(deposit1)
-print(withdrawal1)
-print(withdrawal2)
+# name, id = "withdrawal", 1
+# inputs = ["amount"]
+# reads = [0]
+# writes = {0: lambda vars: (vars[0] - vars["amount"])}
+# constraints = [
+#    lambda vars: (vars[0] >= vars["amount"]),
+#    lambda vars: (vars["amount"] > 0),
+# ]
+# withdrawal1 = Template((name, id), inputs, reads, writes, constraints)
+#
+# name, id = "withdrawal", 2
+# inputs = ["amount"]
+# reads = [0]
+# writes = {}
+# constraints = [
+#    lambda vars: (vars[0] < vars["amount"]),
+#    lambda vars: (vars["amount"] > 0),
+# ]
+# withdrawal2 = Template((name, id), inputs, reads, writes, constraints)
+#
+# name, id = "deposit", 1
+# inputs = ["amount"]
+# reads = [0]
+# writes = {0: lambda vars: vars[0] + vars["amount"]}
+# constraints = [lambda vars: vars["amount"] > 0]
+# deposit1 = Template((name, id), inputs, reads, writes, constraints)

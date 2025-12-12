@@ -306,18 +306,18 @@ def no_conflict(scope: Scope, synth_vars: SynthVars, ar=None):
 
 
 levels = {
-    "RA": [ExternalConsistency],
-    "CC": [ExternalConsistency, trans_vis],
-    "PSI": [ExternalConsistency, trans_vis, no_conflict],
-    "PC": [ExternalConsistency, prefix],
-    "SI": [ExternalConsistency, prefix, no_conflict],
-    "Ser": [ExternalConsistency, total_vis],
+    "ra": [ExternalConsistency],
+    "cc": [ExternalConsistency, trans_vis],
+    "psi": [ExternalConsistency, trans_vis, no_conflict],
+    "pc": [ExternalConsistency, prefix],
+    "si": [ExternalConsistency, prefix, no_conflict],
+    "ser": [ExternalConsistency, total_vis],
 }
 
 
 def get_level(name):
     return lambda scope, synth_vars, ar=None: And(
-        *[axiom(scope, synth_vars, ar) for axiom in levels[name]]
+        *[axiom(scope, synth_vars, ar) for axiom in levels[name.lower()]]
     )
 
 

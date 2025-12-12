@@ -192,10 +192,11 @@ levels = {
     "Ser": [external_consistency, total_vis],
 }
 
-for name, history in example_histories:
-    print(f"{name} is allowed under ", end="")
-    levels_lst = []
-    for level_name, constraints in levels.items():
-        if check(history, *constraints) != False:
-            levels_lst.append(level_name)
-    print(", ".join(levels_lst))
+if __name__ == "__main__":
+    for name, history in example_histories:
+        print(f"{name} is allowed under ", end="")
+        levels_lst = []
+        for level_name, constraints in levels.items():
+            if check(history, *constraints) != False:
+                levels_lst.append(level_name)
+        print(", ".join(levels_lst))
