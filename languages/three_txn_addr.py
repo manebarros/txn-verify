@@ -139,6 +139,17 @@ class TxnDeclaration(Instruction):
         return f"txn {self.name}({self.parameter}):"
 
 
+@dataclass
+class Assert(Instruction):
+    """assert x op 0 - Assertion that must hold"""
+
+    var: str
+    op: Opr
+
+    def __str__(self):
+        return f"assert {self.var} {self.op.value} 0"
+
+
 # Type aliases
 LineNo = int
 Listing = Dict[int, Instruction]
@@ -186,6 +197,7 @@ THREE_TXN_ADDR_GRAMMAR = r"""
                         | goto_stmt
                         | if_goto
                         | print_stmt
+                        | assert_stmt
                         | halt_stmt
     // Assignments
     const_assign: CNAME ":=" SIGNED_NUMBER
@@ -200,6 +212,8 @@ THREE_TXN_ADDR_GRAMMAR = r"""
     // Print/halt
     print_stmt: "print" CNAME
     halt_stmt: "halt"
+    // Assert
+    assert_stmt: "assert" CNAME OPR "0"
     // Operands and operators
     ?operand: CNAME | SIGNED_NUMBER
     OP: "+" | "-" | "*" | "/"
@@ -288,6 +302,12 @@ class ThreeAddrTransformer(Transformer):
 
     def print_stmt(self, items):
         return Print(0, str(items[0]))
+
+    def assert_stmt(self, items):
+        var = str(items[0])
+        op_str = str(items[1])
+        op = Opr.LT if op_str == "<" else Opr.EQ
+        return Assert(0, var, op)
 
     # Function declarations as instructions
     def one_arg_function_decl(self, items):
