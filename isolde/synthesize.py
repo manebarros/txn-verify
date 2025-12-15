@@ -8,6 +8,9 @@ from isolde.templates import Template
 
 
 class Scope:
+    transactions: int
+    objects: List[int]  # will be strings in the future
+
     def __init__(self, transactions, objects):
         self.transactions = transactions
         self.objects = objects

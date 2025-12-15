@@ -1,7 +1,7 @@
 from z3 import Not, Solver, unsat
 
+from isolde.better_synthesize import NoEmptyTransactions, SynthVars, TemplateSemantics
 from isolde.check import check, print_solution
-from isolde.synthesize import NoEmptyTransactions, SynthVars, TemplateSemantics
 
 
 def synthesize(scope, templates, pos, neg):
@@ -27,4 +27,4 @@ def synthesize(scope, templates, pos, neg):
         cand_history = synth_vars.history(scope, s.model())
         check_result = check(cand_history, neg[1])
 
-    return synth_vars.history(scope, s.model()), s.model()
+    return synth_vars, s.model()
