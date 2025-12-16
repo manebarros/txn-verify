@@ -37,19 +37,19 @@ class Var(AExp):
 
 
 @dataclass
-class Read(AExp):
-    obj: int
-
-    def __str__(self):
-        return f"read({str(self.obj)})"
-
-
-@dataclass
 class Num(AExp):
     value: int
 
     def __str__(self):
         return str(self.value)
+
+
+@dataclass
+class DbVal(AExp):
+    value: int
+
+    def __str__(self):
+        return f"read({self.value})"
 
 
 @dataclass
@@ -198,6 +198,15 @@ class Seq(Stmt):
 
 
 @dataclass
+class Write(Stmt):
+    obj: int
+    val: AExp
+
+    def __str__(self):
+        return f"write({self.obj}, {self.val})"
+
+
+@dataclass
 class If(Stmt):
     condition: BExp
     then_stmt: Stmt
@@ -208,64 +217,76 @@ class If(Stmt):
 
 
 @dataclass
-class Write(Stmt):
-    obj: AExp
-    val: AExp
+class Assert(Stmt):
+    condition: BExp
 
     def __str__(self):
-        return f"write({self.obj}, {self.val})"
+        return f"assert {self.condition}"
+
+
+@dataclass
+class Let(Stmt):
+    var: str
+    expr: AExp
+    body: Stmt
+
+    def __str__(self):
+        return f"let {self.var} = {self.expr} in {self.body}"
+
+
+@dataclass
+class Print(Stmt):
+    expr: AExp
+
+    def __str__(self):
+        return f"print {self.expr}"
 
 
 @dataclass
 class TxnDef(Stmt):
     name: str
-    params: list[str]
+    param: str
     body: Stmt
 
     def __str__(self):
-        params_str = ", ".join(self.params)
-        return f"txn {self.name}({params_str}) {{ {self.body} }}"
+        return f"fun {self.name}({self.param}) {{ {self.body} }}"
 
 
 @dataclass
 class Program:
-    functions: list[TxnDef]
+    transactions: list[TxnDef]
 
     def __str__(self):
-        return "\n\n".join(str(f) for f in self.functions)
+        return "\n\n".join(str(f) for f in self.transactions)
 
 
 # Grammar for parsing While programs
-WHILE_GRAMMAR = r"""
+WHILE_TXN_GRAMMAR = r"""
     ?start: program | stmt
 
-    program: fundef+
+    program: txndef+
 
-    fundef: "fun" CNAME "(" param_list? ")" "{" stmt "}"
-
-    param_list: CNAME ("," CNAME)*
+    txndef: "txn" CNAME "(" CNAME ")" "{" stmt "}"
 
     ?stmt: "skip"                                           -> skip
          | CNAME ":=" aexp                                  -> assign
          | stmt ";" stmt                                    -> seq
          | "if" bexp "then" stmt "else" stmt                -> if_stmt
-         | "while" bexp "do" stmt                           -> while_stmt
+         | "write" "(" NUMBER "," aexp ")"                  -> write_stmt
          | "let" CNAME "=" aexp "in" stmt                   -> let_stmt
          | "print" aexp                                     -> print_stmt
-         | "return" aexp                                    -> return_stmt
+         | "assert" bexp                                    -> assert_stmt
          | "(" stmt ")"
          | "{" stmt "}"                                     -> block_stmt
 
     ?aexp: CNAME                                            -> var
          | NUMBER                                           -> num
-         | CNAME "(" arg_list? ")"                          -> funcall
+         | "read" "(" NUMBER ")"                            -> read
          | aexp "+" aexp                                    -> add
          | aexp "-" aexp                                    -> sub
          | aexp "*" aexp                                    -> mul
          | aexp "/" aexp                                    -> div
          | "(" aexp ")"
-
-    arg_list: aexp ("," aexp)*
 
     ?bexp: "true"                                           -> btrue
          | "false"                                          -> bfalse
@@ -295,6 +316,9 @@ class WhileTransformer(Transformer):
         return Var(str(items[0]))
 
     def num(self, items):
+        return Num(int(items[0]))
+
+    def read(self, items):
         return Num(int(items[0]))
 
     def add(self, items):
@@ -353,8 +377,11 @@ class WhileTransformer(Transformer):
     def if_stmt(self, items):
         return If(items[0], items[1], items[2])
 
-    def while_stmt(self, items):
-        return While(items[0], items[1])
+    def assert_stmt(self, items):
+        return Assert(items[0])
+
+    def write_stmt(self, items):
+        return Write(items[0], items[1])
 
     def let_stmt(self, items):
         return Let(str(items[0]), items[1], items[2])
@@ -365,32 +392,18 @@ class WhileTransformer(Transformer):
     def block_stmt(self, items):
         return items[0]  # Just return the inner statement
 
-    def return_stmt(self, items):
-        return Return(items[0])
-
-    def funcall(self, items):
+    def txndef(self, items):
         name = str(items[0])
-        args = items[1] if len(items) > 1 else []
-        return FunCall(name, args)
-
-    def fundef(self, items):
-        name = str(items[0])
-        params = items[1] if len(items) > 2 else []
-        body = items[-1]  # Last item is always the body
-        return FunDef(name, params, body)
-
-    def param_list(self, items):
-        return [str(item) for item in items]
-
-    def arg_list(self, items):
-        return list(items)
+        param = items[1]
+        body = items[2]
+        return TxnDef(name, param, body)
 
     def program(self, items):
         return Program(list(items))
 
 
 # Parser instance
-_parser = Lark(WHILE_GRAMMAR, parser="lalr", transformer=WhileTransformer())
+_parser = Lark(WHILE_TXN_GRAMMAR, parser="lalr", transformer=WhileTransformer())
 
 
 def parse_while_program(text: str) -> Stmt:
@@ -402,4 +415,3 @@ def parse_while_file(filename: str) -> Stmt:
     """Parse a While program from file."""
     with open(filename, "r") as f:
         return parse_while_program(f.read())
-
