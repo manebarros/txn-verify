@@ -1,13 +1,13 @@
 from z3 import Not, Solver, unsat
 
-from isolde.better_synthesize import NoEmptyTransactions, SynthVars, TemplateSemantics
+from isolde.better_synthesize import NoEmptyTransactions, SymTxnSemantics, SynthVars
 from isolde.check import check, print_solution
 
 
 def synthesize(scope, templates, pos, neg):
     synth_vars = SynthVars.from_spec(scope, templates)
     s = Solver()
-    s.add(TemplateSemantics(scope, synth_vars, templates))
+    s.add(SymTxnSemantics(scope, synth_vars, templates))
     s.add(NoEmptyTransactions(scope, synth_vars))
     s.add(pos(scope, synth_vars))
     s.add(Not(neg[0](scope, synth_vars)))

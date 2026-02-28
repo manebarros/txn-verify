@@ -4,7 +4,6 @@ from analysis.cfg import CFG, EdgeType
 from isolde.better_templates import Path, Template
 from languages.three_txn_addr import (
     ConstAssign,
-    Goto,
     Halt,
     IfGoto,
     Op,
@@ -107,3 +106,7 @@ def build_all_templates(cfgs) -> List[Template]:
         )
         templates.append(Template(txn, [param], paths))
     return templates
+
+
+def build_symtxn(cfg):
+    pass
